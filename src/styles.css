@@ -155,3 +155,45 @@
     color: var(--color-foreground);
   }
 }
+
+/*
+ * Infinite review band: two identical card groups side by side, translated by half
+ * the track width so the loop is seamless. Hover pauses the scroll, and reduced
+ * motion users get a static band.
+ */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-name: marquee-right;
+  animation-duration: 60s;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

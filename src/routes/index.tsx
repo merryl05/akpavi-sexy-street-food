@@ -45,11 +45,63 @@ const dishes = [
   { img: spago, tag: "Incontournable", name: "Spago_national", sub: "Le spaghetti de la rue", desc: "Spaghetti sauté à la sauce tomate pimentée, poivrons, oignons et œuf. Le classique street food qui cale bien." },
 ];
 
-const reviews = [
-  { name: "Mawuli", place: "Amadahomé", text: "Le poisson est bien braisé, la peau croustille et l’attiéké est frais. Je recommande l’AKPAVI Sexy avec le piment à part !" },
-  { name: "Afi", place: "Agoè", text: "Enfin la vraie braise à Agoè ! Commande simple sur WhatsApp et poisson encore chaud à la récupération." },
-  { name: "Kossi", place: "Lomé", text: "Le Spago est généreux et bien relevé. Une adresse street food que je garde pour mes soirées à Lomé." },
+type Review = { name: string; place: string; text: string };
+
+/* Profils fictifs : prénoms togolais mélangés à des prénoms français. */
+const reviewRowA: Review[] = [
+  { name: "Kossi Amegan", place: "Amadahomé", text: "Le poisson est bien braisé, la peau croustille et l’attiéké est frais. Prenez le piment à part !" },
+  { name: "Camille Dubois", place: "Lomé", text: "Première fois ici et je suis bluffée. Le goût de la braise est réel, on le sent dès l’entrée." },
+  { name: "Afi Kpogo", place: "Agoè", text: "Enfin la vraie braise à Agoè ! Commande sur WhatsApp et poisson encore chaud à la récupération." },
+  { name: "Théo Mensah", place: "Amadahomé", text: "Le Spago national est généreux et bien relevé. Parfait après le boulot, je reviens chaque vendredi." },
+  { name: "Akouvi Tossou", place: "Agoè", text: "L’AKPAVI Sexy est ma préférée : la marinade est bien parfumée, rien à voir avec les autres." },
+  { name: "Élodie Houndété", place: "Bè", text: "Service rapide et emballage propre. Le poisson braisé a très bien supporté le trajet jusqu’à chez moi." },
+  { name: "Mawuli Agbeko", place: "Amadahomé", text: "Le poisson braisé au charbon, c’est autre chose. On sent la fumée et la chair reste tendre." },
 ];
+
+const reviewRowB: Review[] = [
+  { name: "Inès Dossou", place: "Agoè", text: "J’ai amené des amis de passage, tout le monde a reservi. Les prix sont honnêtes pour les portions." },
+  { name: "Yawo Klutse", place: "Lomé", text: "Le piment maison me plaît, il est fort mais pas brûlant. Je le demande toujours à part." },
+  { name: "Manon Aholou", place: "Amadahomé", text: "Commande passée à 20h, récupérée 25 minutes après. C’est rare d’être aussi ponctuel à Lomé." },
+  { name: "Koku Edah", place: "Agoè", text: "Le poisson est frais et bien nettoyé. Rien à redire, je commande au moins deux fois par semaine." },
+  { name: "Chloé Amegan", place: "Lomé", text: "Le Spago avec l’œuf, c’est mon repas du vendredi. Bien relevé, ça cale jusqu’au soir." },
+  { name: "Sena Bouraima", place: "Amadahomé", text: "Ambiance de quartier, vraie braise, et le patron passe voir les clients. Ça change." },
+  { name: "Nadège Lawson", place: "Agoè", text: "J’ai pris l’AKPAVI Sexy pour deux et on n’a rien laissé. Attiéké très frais, sauce parfaite." },
+];
+
+function ReviewCard({ review }: { review: Review }) {
+  return (
+    <article className="flex w-[280px] shrink-0 flex-col rounded border bg-card p-5 shadow-sm md:w-[360px]">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-display text-lg uppercase text-primary-foreground">{review.name.charAt(0)}</span>
+        <div className="min-w-0">
+          <p className="font-display text-lg uppercase leading-tight">{review.name}</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">{review.place}</p>
+        </div>
+      </div>
+      <blockquote className="mt-4 flex-1 text-sm leading-6 text-muted-foreground">« {review.text} »</blockquote>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="flex shrink-0 gap-0.5 text-primary" role="img" aria-label="5 étoiles sur 5">
+          {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-primary" aria-hidden="true" />)}
+        </div>
+        <Quote className="h-6 w-6 shrink-0 text-primary/25" aria-hidden="true" />
+      </div>
+    </article>
+  );
+}
+
+function MarqueeRow({ items, reverse = false }: { items: Review[]; reverse?: boolean }) {
+  return (
+    <div className="marquee overflow-hidden">
+      <div className={`marquee-track${reverse ? " marquee-track--reverse" : ""}`}>
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0 gap-5 pr-5 md:gap-6 md:pr-6" aria-hidden={copy === 1 ? true : undefined}>
+            {items.map((review) => <ReviewCard key={review.name} review={review} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Index() {
   return (
@@ -99,31 +151,18 @@ function Index() {
         </div>
       </section>
 
-      <section id="avis" className="border-y bg-accent/40 py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <p className="text-center text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
-          <h2 className="mt-2 text-center font-display text-4xl uppercase md:text-5xl">Ils ont goûté à la braise</h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-sm text-muted-foreground">Exemples de présentation, à remplacer par vos vrais retours clients.</p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {reviews.map((review) => (
-              <article key={review.name} className="flex h-full flex-col rounded border bg-card p-6 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1 text-primary" role="img" aria-label="5 étoiles sur 5">
-                    {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-4 w-4 fill-primary" aria-hidden="true" />)}
-                  </div>
-                  <Quote className="h-8 w-8 text-primary/30" aria-hidden="true" />
-                </div>
-                <blockquote className="mt-5 flex-1 text-sm leading-7 text-muted-foreground">« {review.text} »</blockquote>
-                <footer className="mt-6 border-t pt-4">
-                  <p className="font-display text-xl uppercase">{review.name}</p>
-                  <p className="text-xs font-bold uppercase tracking-widest text-primary">{review.place}</p>
-                </footer>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <a href={wa("Bonjour Mr Badji ! Je souhaite laisser un avis après ma commande chez AKPAVI Sexy.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border-2 border-foreground px-6 py-3 font-bold uppercase tracking-wide transition hover:bg-foreground hover:text-background"><MessageCircle className="h-5 w-5" />Donner mon avis</a>
-          </div>
+      <section id="avis" className="overflow-hidden border-y bg-accent/40 py-20">
+        <div className="mx-auto max-w-6xl px-4 text-center">
+          <p className="text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
+          <h2 className="mt-2 font-display text-4xl uppercase md:text-5xl">Ils ont goûté à la braise</h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">Profils de démonstration : remplacez-les par vos vrais retours clients quand vous le souhaitez.</p>
+        </div>
+        <div className="mt-12 space-y-5 md:space-y-6">
+          <MarqueeRow items={reviewRowA} />
+          <MarqueeRow items={reviewRowB} reverse />
+        </div>
+        <div className="mt-12 text-center">
+          <a href={wa("Bonjour Mr Badji ! Je souhaite laisser un avis après ma commande chez AKPAVI Sexy.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border-2 border-foreground px-6 py-3 font-bold uppercase tracking-wide transition hover:bg-foreground hover:text-background"><MessageCircle className="h-5 w-5" />Donner mon avis</a>
         </div>
       </section>
 
