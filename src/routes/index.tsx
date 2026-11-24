@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, MapPin, Clock, Flame, MessageCircle, Quote, Star } from "lucide-react";
 import logo from "@/assets/logo-akpavi-sexy.png.asset.json";
-import poisson from "@/assets/poisson-braise.jpg";
-import charbon from "@/assets/braise-charbon.jpg";
+import cuisson from "@/assets/akpavi-sexy-cuisson.jpeg.asset.json";
+import assiette from "@/assets/akpavi-sexy-assiette.jpeg.asset.json";
+import braise from "@/assets/poissons-braise-charbon.jpeg.asset.json";
+import heroVideo from "@/assets/braise-mr-badji.mp4.asset.json";
 import spago from "@/assets/spago.jpg";
 
 const PHONE = "+22890341998";
@@ -40,8 +42,8 @@ function CallButton({ dark = false }: { dark?: boolean }) {
 }
 
 const dishes = [
-  { img: poisson, tag: "Vedette", name: "AKPAVI_sexy", sub: "La braise à l'ivoirienne", desc: "Notre poisson signature mariné aux épices maison, braisé façon Abidjan et servi avec attiéké, oignons, tomates et piment frais." },
-  { img: charbon, tag: "Tradition", name: "100% Braise", sub: "Au charbon de bois", desc: "Le poisson entier saisi lentement sur le vrai charbon de bois : peau croustillante, chair fondante et ce goût fumé inimitable." },
+  { img: assiette.url, tag: "Vedette", name: "AKPAVI_sexy", sub: "La braise à l'ivoirienne", desc: "Notre poisson signature mariné aux épices maison, braisé façon Abidjan et servi avec attiéké, oignons, tomates et piment frais." },
+  { img: braise.url, tag: "Tradition", name: "100% Braise", sub: "Au charbon de bois", desc: "Le poisson entier saisi lentement sur le vrai charbon de bois : peau croustillante, chair fondante et ce goût fumé inimitable." },
   { img: spago, tag: "Incontournable", name: "Spago_national", sub: "Le spaghetti de la rue", desc: "Spaghetti sauté à la sauce tomate pimentée, poivrons, oignons et œuf. Le classique street food qui cale bien." },
 ];
 
@@ -114,18 +116,44 @@ function Index() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
-        <img src={charbon} alt="" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover opacity-30" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2 md:py-28">
+      <section className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
+        <video
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-60"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={braise.url}
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src={heroVideo.url} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-secondary/55" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-secondary via-secondary/80 to-secondary/20" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-secondary to-transparent" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:min-h-[720px] md:grid-cols-2 md:py-24">
           <div>
-            <p className="mb-4 flex gap-3 text-sm font-bold uppercase tracking-widest text-primary"><span>#Restaurant</span><span>#StreetFood</span><span>#Lomé</span></p>
+            <p className="mb-4 flex flex-wrap gap-3 text-sm font-bold uppercase tracking-widest text-primary"><span>#Restaurant</span><span>#StreetFood</span><span>#Lomé</span></p>
             <h1 className="font-display text-5xl uppercase leading-none md:text-7xl">Les recettes de <span className="text-primary">Mr Badji</span></h1>
             <p className="mt-4 font-display text-2xl uppercase tracking-wide md:text-3xl">AKPAVI Sexy & poissons braisés</p>
-            <p className="mt-4 max-w-md opacity-80">La street food locale qui sent bon la braise. Poisson braisé à l'ivoirienne ou 100% charbon de bois, au cœur de Lomé.</p>
+            <p className="mt-4 max-w-md text-secondary-foreground/80">La street food locale qui sent bon la braise. Poisson braisé à l'ivoirienne ou 100% charbon de bois, au cœur de Lomé.</p>
             <div className="mt-8 flex flex-wrap gap-3"><WaButton /><CallButton dark /></div>
+            <p className="mt-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-secondary-foreground/60"><Flame className="h-4 w-4 text-primary" />La braise en vrai, chez Mr Badji</p>
           </div>
-          <div className="mx-auto w-full max-w-sm rounded-full bg-background p-6 shadow-2xl ring-8 ring-primary">
-            <img src={logo.url} alt="Restaurant AKPAVI Sexy & Poissons braisés" className="w-full" />
+          <div className="relative mx-auto w-full max-w-[340px] md:max-w-sm">
+            <div className="absolute -inset-3 rounded-[2rem] border border-primary/50" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-secondary-foreground/20 bg-secondary/75 p-2 shadow-2xl backdrop-blur-sm">
+              <img src={cuisson.url} alt="Poisson AKPAVI Sexy en cuisson chez Mr Badji" width={960} height={1280} className="aspect-[4/5] w-full rounded-[1.35rem] object-cover" />
+              <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 rounded-xl border border-secondary-foreground/15 bg-secondary/90 p-3 shadow-xl backdrop-blur-md">
+                <img src={logo.url} alt="" className="h-14 w-14 shrink-0 rounded-full bg-background object-contain p-1" />
+                <div>
+                  <p className="font-display text-xl uppercase leading-none">AKPAVI Sexy</p>
+                  <p className="mt-1 text-xs uppercase tracking-widest text-secondary-foreground/70">Cuisson minute • Lomé</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -136,8 +164,8 @@ function Index() {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {dishes.map((d) => (
             <article key={d.name} className="group overflow-hidden rounded border bg-card shadow-sm">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={d.img} alt={d.name} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                <img src={d.img} alt={d.name} loading="lazy" width={960} height={1280} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded bg-primary px-2 py-1 text-xs font-bold uppercase text-primary-foreground">{d.tag}</span>
               </div>
               <div className="p-6">
