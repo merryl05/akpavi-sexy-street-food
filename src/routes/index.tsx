@@ -124,7 +124,7 @@ function Index() {
           loop
           playsInline
           preload="metadata"
-          poster={braise.url}
+          poster={cuisson.url}
           aria-hidden="true"
           tabIndex={-1}
         >
@@ -142,17 +142,10 @@ function Index() {
             <div className="mt-8 flex flex-wrap gap-3"><WaButton /><CallButton dark /></div>
             <p className="mt-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-secondary-foreground/60"><Flame className="h-4 w-4 text-primary" />La braise en vrai, chez Mr Badji</p>
           </div>
-          <div className="relative mx-auto w-full max-w-[340px] md:max-w-sm">
-            <div className="absolute -inset-3 rounded-[2rem] border border-primary/50" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-secondary-foreground/20 bg-secondary/75 p-2 shadow-2xl backdrop-blur-sm">
-              <img src={cuisson.url} alt="Poisson AKPAVI Sexy en cuisson chez Mr Badji" width={960} height={1280} className="aspect-[4/5] w-full rounded-[1.35rem] object-cover" />
-              <div className="absolute inset-x-5 bottom-5 flex items-center gap-3 rounded-xl border border-secondary-foreground/15 bg-secondary/90 p-3 shadow-xl backdrop-blur-md">
-                <img src={logo.url} alt="" className="h-14 w-14 shrink-0 rounded-full bg-background object-contain p-1" />
-                <div>
-                  <p className="font-display text-xl uppercase leading-none">AKPAVI Sexy</p>
-                  <p className="mt-1 text-xs uppercase tracking-widest text-secondary-foreground/70">Cuisson minute • Lomé</p>
-                </div>
-              </div>
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-md">
+            <div className="absolute -inset-5 rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
+            <div className="relative rounded-full bg-background p-6 shadow-2xl ring-8 ring-primary md:p-8">
+              <img src={logo.url} alt="Restaurant AKPAVI Sexy & Poissons braisés" width={500} height={500} className="w-full" />
             </div>
           </div>
         </div>
