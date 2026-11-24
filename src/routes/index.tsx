@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, MapPin, Clock, Flame, MessageCircle } from "lucide-react";
+import { Phone, MapPin, Clock, Flame, MessageCircle, Quote, Star } from "lucide-react";
 import logo from "@/assets/logo-akpavi-sexy.png.asset.json";
 import poisson from "@/assets/poisson-braise.jpg";
 import charbon from "@/assets/braise-charbon.jpg";
@@ -45,13 +45,19 @@ const dishes = [
   { img: spago, tag: "Incontournable", name: "Spago_national", sub: "Le spaghetti de la rue", desc: "Spaghetti sauté à la sauce tomate pimentée, poivrons, oignons et œuf. Le classique street food qui cale bien." },
 ];
 
+const reviews = [
+  { name: "Mawuli", place: "Amadahomé", text: "Le poisson est bien braisé, la peau croustille et l’attiéké est frais. Je recommande l’AKPAVI Sexy avec le piment à part !" },
+  { name: "Afi", place: "Agoè", text: "Enfin la vraie braise à Agoè ! Commande simple sur WhatsApp et poisson encore chaud à la récupération." },
+  { name: "Kossi", place: "Lomé", text: "Le Spago est généreux et bien relevé. Une adresse street food que je garde pour mes soirées à Lomé." },
+];
+
 function Index() {
   return (
     <div className="font-sans">
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a href="#" className="flex items-center gap-2"><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-12 w-12 object-contain" /><span className="font-display text-xl uppercase">Mr Badji</span></a>
-          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
+          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
           <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="rounded bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground">Commander</a>
         </div>
       </header>
@@ -93,6 +99,34 @@ function Index() {
         </div>
       </section>
 
+      <section id="avis" className="border-y bg-accent/40 py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
+          <h2 className="mt-2 text-center font-display text-4xl uppercase md:text-5xl">Ils ont goûté à la braise</h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-sm text-muted-foreground">Exemples de présentation, à remplacer par vos vrais retours clients.</p>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {reviews.map((review) => (
+              <article key={review.name} className="flex h-full flex-col rounded border bg-card p-6 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-1 text-primary" role="img" aria-label="5 étoiles sur 5">
+                    {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-4 w-4 fill-primary" aria-hidden="true" />)}
+                  </div>
+                  <Quote className="h-8 w-8 text-primary/30" aria-hidden="true" />
+                </div>
+                <blockquote className="mt-5 flex-1 text-sm leading-7 text-muted-foreground">« {review.text} »</blockquote>
+                <footer className="mt-6 border-t pt-4">
+                  <p className="font-display text-xl uppercase">{review.name}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-primary">{review.place}</p>
+                </footer>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <a href={wa("Bonjour Mr Badji ! Je souhaite laisser un avis après ma commande chez AKPAVI Sexy.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border-2 border-foreground px-6 py-3 font-bold uppercase tracking-wide transition hover:bg-foreground hover:text-background"><MessageCircle className="h-5 w-5" />Donner mon avis</a>
+          </div>
+        </div>
+      </section>
+
       <section id="adresses" className="bg-secondary py-20 text-secondary-foreground">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center font-display text-4xl uppercase md:text-5xl">Nos <span className="text-primary">points de vente</span></h2>
@@ -104,12 +138,12 @@ function Index() {
               <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
               <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Amadahomé CAP." label="Commander ici" /></div>
             </div>
-            <div className="rounded border-2 border-dashed border-secondary-foreground/40 p-8">
-              <span className="inline-block rounded bg-secondary-foreground px-3 py-1 text-xs font-bold uppercase text-secondary">Bientôt</span>
+            <div className="rounded border-2 border-primary p-8">
+              <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
               <h3 className="mt-4 font-display text-3xl uppercase">Agoè</h3>
               <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Agoè — Lomé</p>
-              <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Ouverture prochaine, d'ici la fin du mois</p>
-              <p className="mt-6 text-sm opacity-70">Restez connectés, la braise arrive bientôt chez vous !</p>
+              <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
+              <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Agoè." label="Commander ici" /></div>
             </div>
           </div>
         </div>
