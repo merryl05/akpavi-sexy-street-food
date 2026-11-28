@@ -8,4 +8,5 @@
 - [x] Ajouter la vidéo du restaurant en arrière-plan, optimisée et sans son.
 - [ ] Remplacer les profils fictifs par de vrais avis clients si Mr Badji en fournit.
 - [ ] Remplacer la photo de démonstration du Spago_national par une vraie photo.
-- [ ] Confirmer les repères précis des deux adresses.
+- [x] Repères des adresses repris de l’affiche du menu.
+- [x] Ajouter l’affiche du menu en section à fort impact.

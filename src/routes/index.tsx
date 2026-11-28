@@ -6,6 +6,7 @@ import assiette from "@/assets/akpavi-sexy-assiette.jpeg.asset.json";
 import braise from "@/assets/poissons-braise-charbon.jpeg.asset.json";
 import heroVideo from "@/assets/braise-mr-badji.mp4.asset.json";
 import spago from "@/assets/spago.jpg";
+import menuFlyer from "@/assets/menu-akpavi-sexy.jpeg.asset.json";
 
 const PHONE = "+22890341998";
 const wa = (msg: string) => `https://wa.me/22890341998?text=${encodeURIComponent(msg)}`;
@@ -111,7 +112,7 @@ function Index() {
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a href="#" className="flex items-center gap-2"><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-12 w-12 object-contain" /><span className="font-display text-xl uppercase">Mr Badji</span></a>
-          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
+          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#menu" className="hover:text-primary">Menu</a><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
           <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="rounded bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground">Commander</a>
         </div>
       </header>
@@ -147,6 +148,25 @@ function Index() {
             <div className="relative rounded-full bg-background p-6 shadow-2xl ring-8 ring-primary md:p-8">
               <img src={logo.url} alt="Restaurant AKPAVI Sexy & Poissons braisés" width={500} height={500} className="w-full" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" className="relative overflow-hidden bg-background py-20">
+        <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
+          <a href={menuFlyer.url} target="_blank" rel="noopener noreferrer" className="group relative mx-auto block w-full max-w-md -rotate-2 transition duration-500 hover:rotate-0">
+            <div className="absolute -inset-3 rounded bg-primary" aria-hidden="true" />
+            <img src={menuFlyer.url} alt="Affiche du menu AKPAVI Sexy et Poisson braisé — Les recettes de Mr Badji" width={1050} height={1439} className="relative w-full rounded shadow-2xl" />
+          </a>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary"><Flame className="mr-1 inline h-4 w-4" />Le menu officiel</p>
+            <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-6xl">Choisis ton poisson, <span className="text-primary">on s'occupe de la braise</span></h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <div><h3 className="font-display text-2xl uppercase">Plats</h3><ul className="mt-2 space-y-1 text-muted-foreground"><li>Poisson braisé 100% charbon de bois</li><li>AKPAVI Sexy (la braise à l'ivoirienne)</li><li>Spago national</li></ul></div>
+              <div><h3 className="font-display text-2xl uppercase">Accompagnements</h3><ul className="mt-2 space-y-1 text-muted-foreground"><li>Alloco</li><li>Frites</li><li>Attiéké</li><li>Akpan <span className="font-bold text-primary">(offert)</span></li></ul></div>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3"><WaButton msg="Bonjour Mr Badji ! J'ai vu le menu, je souhaite commander :" /><CallButton /></div>
           </div>
         </div>
       </section>
@@ -194,14 +214,14 @@ function Index() {
             <div className="rounded border-2 border-primary p-8">
               <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
               <h3 className="mt-4 font-display text-3xl uppercase">Amadahomé CAP</h3>
-              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Amadahomé, au niveau du CAP — Lomé</p>
+              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Amadahomé CAP — bar resto Bulle de l'Évasion</p>
               <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
               <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Amadahomé CAP." label="Commander ici" /></div>
             </div>
             <div className="rounded border-2 border-primary p-8">
               <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
               <h3 className="mt-4 font-display text-3xl uppercase">Agoè</h3>
-              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Agoè — Lomé</p>
+              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Agoè Démakpoé — bar Le Jardin</p>
               <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
               <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Agoè." label="Commander ici" /></div>
             </div>
