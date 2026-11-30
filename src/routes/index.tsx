@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, MapPin, Clock, Flame, MessageCircle, Quote, Star } from "lucide-react";
+import { Phone, MapPin, Clock, Flame, MessageCircle, Quote, Star, Navigation } from "lucide-react";
+import { locations, mapsEmbedUrl, mapsDirectionsUrl, mapsSearchUrl } from "@/lib/locations";
 import logo from "@/assets/logo-akpavi-sexy.png.asset.json";
 import cuisson from "@/assets/akpavi-sexy-cuisson.jpeg.asset.json";
 import assiette from "@/assets/akpavi-sexy-assiette.jpeg.asset.json";
@@ -236,22 +237,36 @@ function Index() {
 
       <section id="adresses" className="scroll-mt-16 bg-secondary py-20 text-secondary-foreground">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center font-display text-4xl uppercase md:text-5xl">Nos <span className="text-primary">points de vente</span></h2>
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-primary"><MapPin className="mr-1 inline h-4 w-4" />Nous trouver</p>
+          <h2 className="mt-2 text-center font-display text-4xl uppercase md:text-5xl">Nos <span className="text-primary">points de vente</span></h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="rounded border-2 border-primary p-8">
-              <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
-              <h3 className="mt-4 font-display text-3xl uppercase">Amadahomé CAP</h3>
-              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Amadahomé CAP — bar resto Bulle de l'Évasion</p>
-              <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
-              <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Amadahomé CAP." label="Commander ici" /></div>
-            </div>
-            <div className="rounded border-2 border-primary p-8">
-              <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
-              <h3 className="mt-4 font-display text-3xl uppercase">Agoè</h3>
-              <p className="mt-3 flex items-center gap-2 opacity-80"><MapPin className="h-4 w-4" />Agoè Démakpoé — bar Le Jardin</p>
-              <p className="mt-2 flex items-center gap-2 opacity-80"><Clock className="h-4 w-4" />Tous les jours, du soir jusqu'à tard</p>
-              <div className="mt-6"><WaButton msg="Bonjour ! Je souhaite commander au point Agoè." label="Commander ici" /></div>
-            </div>
+            {locations.map((loc) => (
+              <article key={loc.id} className="overflow-hidden rounded border-2 border-primary bg-card/5">
+                <iframe
+                  title={`Carte Google Maps — ${loc.name}`}
+                  src={mapsEmbedUrl(loc)}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-56 w-full border-0 md:h-64"
+                />
+                <div className="p-6 md:p-8">
+                  <span className="inline-flex items-center gap-2 rounded bg-primary px-3 py-1 text-xs font-bold uppercase text-primary-foreground"><span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground" />Ouvert</span>
+                  <h3 className="mt-4 font-display text-3xl uppercase">{loc.name}</h3>
+                  <p className="mt-3 flex items-start gap-2 opacity-80"><MapPin className="mt-1 h-4 w-4 shrink-0" />{loc.landmark}</p>
+                  <p className="mt-2 flex items-start gap-2 opacity-80"><Clock className="mt-1 h-4 w-4 shrink-0" />{loc.hours}</p>
+                  <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+                    <WaButton msg={loc.waMsg} label="Commander ici" />
+                    <a href={mapsDirectionsUrl(loc)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded border-2 border-secondary-foreground px-5 py-3 font-bold uppercase tracking-wide transition hover:bg-secondary-foreground hover:text-secondary">
+                      <Navigation className="h-5 w-5" /> Itinéraire
+                    </a>
+                    <a href={mapsSearchUrl(loc)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 px-1 text-sm font-bold uppercase tracking-wide text-secondary-foreground/70 underline-offset-4 hover:text-primary hover:underline">
+                      Voir sur Google Maps
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

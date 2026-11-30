@@ -10,3 +10,5 @@
 - [ ] Remplacer la photo de démonstration du Spago_national par une vraie photo.
 - [x] Repères des adresses repris de l’affiche du menu.
 - [x] Ajouter l’affiche du menu en section à fort impact.
+- [x] Ajouter la localisation Google Maps des deux points de vente (carte + itinéraire).
+- [ ] Coller les coordonnées exactes des deux points de vente (lat,lng) pour des cartes précises.
