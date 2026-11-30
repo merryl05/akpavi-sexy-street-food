@@ -29,14 +29,14 @@ export const Route = createFileRoute("/")({
 
 function WaButton({ msg = DEFAULT_MSG, label = "Commander sur WhatsApp" }: { msg?: string; label?: string }) {
   return (
-    <a href={wa(msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-primary px-6 py-3 font-bold uppercase tracking-wide text-primary-foreground shadow-lg transition hover:brightness-110">
+    <a href={wa(msg)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-primary px-6 py-3 font-bold uppercase tracking-wide text-primary-foreground shadow-lg transition hover:brightness-110">
       <MessageCircle className="h-5 w-5" /> {label}
     </a>
   );
 }
 function CallButton({ dark = false }: { dark?: boolean }) {
   return (
-    <a href={`tel:${PHONE}`} className={`inline-flex items-center gap-2 rounded border-2 px-6 py-3 font-bold uppercase tracking-wide transition ${dark ? "border-secondary-foreground text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary" : "border-foreground text-foreground hover:bg-foreground hover:text-background"}`}>
+    <a href={`tel:${PHONE}`} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded border-2 px-6 py-3 font-bold uppercase tracking-wide transition ${dark ? "border-secondary-foreground text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary" : "border-foreground text-foreground hover:bg-foreground hover:text-background"}`}>
       <Phone className="h-5 w-5" /> 90 34 19 98
     </a>
   );
@@ -137,10 +137,10 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:min-h-[720px] md:grid-cols-2 md:py-24">
           <div>
             <p className="mb-4 flex flex-wrap gap-3 text-sm font-bold uppercase tracking-widest text-primary"><span>#Restaurant</span><span>#StreetFood</span><span>#Lomé</span></p>
-            <h1 className="font-display text-5xl uppercase leading-none md:text-7xl">Les recettes de <span className="text-primary">Mr Badji</span></h1>
+            <h1 className="font-display text-4xl uppercase leading-none sm:text-5xl md:text-7xl">Les recettes de <span className="text-primary">Mr Badji</span></h1>
             <p className="mt-4 font-display text-2xl uppercase tracking-wide md:text-3xl">AKPAVI Sexy & poissons braisés</p>
             <p className="mt-4 max-w-md text-secondary-foreground/80">La street food locale qui sent bon la braise. Poisson braisé à l'ivoirienne ou 100% charbon de bois, au cœur de Lomé.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><WaButton /><CallButton dark /></div>
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap"><WaButton /><CallButton dark /></div>
             <p className="mt-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-secondary-foreground/60"><Flame className="h-4 w-4 text-primary" />La braise en vrai, chez Mr Badji</p>
           </div>
           <div className="relative mx-auto w-full max-w-[300px] md:max-w-md">
@@ -152,26 +152,27 @@ function Index() {
         </div>
       </section>
 
-      <section id="menu" className="relative overflow-hidden bg-background py-20">
+      <section id="menu" className="relative scroll-mt-16 overflow-hidden bg-background py-14 md:py-20">
         <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
-          <a href={menuFlyer.url} target="_blank" rel="noopener noreferrer" className="group relative mx-auto block w-full max-w-md -rotate-2 transition duration-500 hover:rotate-0">
+          <a href={menuFlyer.url} target="_blank" rel="noopener noreferrer" className="group relative mx-auto block w-full max-w-sm md:max-w-md md:-rotate-2 transition duration-500 md:hover:rotate-0" aria-label="Voir l’affiche du menu en grand">
             <div className="absolute -inset-3 rounded bg-primary" aria-hidden="true" />
             <img src={menuFlyer.url} alt="Affiche du menu AKPAVI Sexy et Poisson braisé — Les recettes de Mr Badji" width={1050} height={1439} className="relative w-full rounded shadow-2xl" />
+            <span className="relative mt-3 block text-center text-xs font-bold uppercase tracking-widest text-primary-foreground md:hidden">Touchez l’affiche pour l’agrandir</span>
           </a>
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-primary"><Flame className="mr-1 inline h-4 w-4" />Le menu officiel</p>
-            <h2 className="mt-2 font-display text-5xl uppercase leading-none md:text-6xl">Choisis ton poisson, <span className="text-primary">on s'occupe de la braise</span></h2>
+            <h2 className="mt-2 font-display text-4xl uppercase leading-none sm:text-5xl md:text-6xl">Choisis ton poisson, <span className="text-primary">on s'occupe de la braise</span></h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div><h3 className="font-display text-2xl uppercase">Plats</h3><ul className="mt-2 space-y-1 text-muted-foreground"><li>Poisson braisé 100% charbon de bois</li><li>AKPAVI Sexy (la braise à l'ivoirienne)</li><li>Spago national</li></ul></div>
               <div><h3 className="font-display text-2xl uppercase">Accompagnements</h3><ul className="mt-2 space-y-1 text-muted-foreground"><li>Alloco</li><li>Frites</li><li>Attiéké</li><li>Akpan <span className="font-bold text-primary">(offert)</span></li></ul></div>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3"><WaButton msg="Bonjour Mr Badji ! J'ai vu le menu, je souhaite commander :" /><CallButton /></div>
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap"><WaButton msg="Bonjour Mr Badji ! J'ai vu le menu, je souhaite commander :" /><CallButton /></div>
           </div>
         </div>
       </section>
 
-      <section id="specialites" className="mx-auto max-w-6xl px-4 py-20">
+      <section id="specialites" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-20">
         <p className="text-center text-sm font-bold uppercase tracking-widest text-primary"><Flame className="mr-1 inline h-4 w-4" />Nos spécialités</p>
         <h2 className="mt-2 text-center font-display text-4xl uppercase md:text-5xl">Le goût de la braise</h2>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
@@ -192,7 +193,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="avis" className="overflow-hidden border-y bg-accent/40 py-20">
+      <section id="avis" className="scroll-mt-16 overflow-hidden border-y bg-accent/40 py-20">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
           <h2 className="mt-2 font-display text-4xl uppercase md:text-5xl">Ils ont goûté à la braise</h2>
@@ -207,7 +208,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="adresses" className="bg-secondary py-20 text-secondary-foreground">
+      <section id="adresses" className="scroll-mt-16 bg-secondary py-20 text-secondary-foreground">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center font-display text-4xl uppercase md:text-5xl">Nos <span className="text-primary">points de vente</span></h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -229,7 +230,7 @@ function Index() {
         </div>
       </section>
 
-      <footer id="contact" className="border-t-8 border-primary bg-background">
+      <footer id="contact" className="border-t-8 border-primary bg-background pb-20 md:pb-0">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
           <div><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-28 w-28 object-contain" /><p className="mt-2 text-sm text-muted-foreground">Les recettes de Mr Badji — #Restaurant #StreetFood à Lomé.</p></div>
           <div><h4 className="font-display text-xl uppercase">Nos spécialités</h4><ul className="mt-3 space-y-1 text-sm text-muted-foreground"><li>AKPAVI_sexy la braise à l'ivoirienne</li><li>100% braise au charbon de bois</li><li>Spago_national</li></ul></div>
@@ -237,6 +238,11 @@ function Index() {
         </div>
         <p className="border-t py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} AKPAVI Sexy by Mr Badji</p>
       </footer>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t bg-background/95 p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.12)] backdrop-blur md:hidden">
+        <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded bg-primary px-4 font-bold uppercase text-primary-foreground"><MessageCircle className="h-5 w-5" />Commander</a>
+        <a href={`tel:${PHONE}`} aria-label="Appeler le 90 34 19 98" className="flex min-h-12 w-14 items-center justify-center rounded border-2 border-foreground"><Phone className="h-5 w-5" /></a>
+      </div>
     </div>
   );
 }
