@@ -6,6 +6,8 @@ import assiette from "@/assets/akpavi-sexy-assiette.jpeg.asset.json";
 import braise from "@/assets/poissons-braise-charbon.jpeg.asset.json";
 import heroVideo from "@/assets/braise-mr-badji.mp4.asset.json";
 import spago from "@/assets/spago.jpg";
+import chefStand from "@/assets/chef-badji-1.jpeg.asset.json";
+import chefGrill from "@/assets/chef-badji-2.jpeg.asset.json";
 import menuFlyer from "@/assets/menu-akpavi-sexy.jpeg.asset.json";
 
 const PHONE = "+22890341998";
@@ -112,7 +114,7 @@ function Index() {
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a href="#" className="flex items-center gap-2"><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-12 w-12 object-contain" /><span className="font-display text-xl uppercase">Mr Badji</span></a>
-          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#menu" className="hover:text-primary">Menu</a><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
+          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#menu" className="hover:text-primary">Menu</a><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#chef" className="hover:text-primary">Le chef</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
           <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="rounded bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground">Commander</a>
         </div>
       </header>
@@ -190,6 +192,30 @@ function Index() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="chef" className="scroll-mt-16 bg-secondary py-16 text-secondary-foreground md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2 md:gap-14">
+          <div className="grid grid-cols-5 gap-3">
+            <img src={chefGrill.url} alt="Mr Badji en train de badigeonner les poissons sur la braise" loading="lazy" width={720} height={1080} className="col-span-3 row-span-2 h-full w-full rounded object-cover shadow-2xl ring-4 ring-primary" />
+            <img src={chefStand.url} alt="Le stand AKPAVI Sexy de nuit, Mr Badji au grill dans la fumée" loading="lazy" width={1080} height={708} className="col-span-2 aspect-[3/4] h-full w-full rounded object-cover object-[45%_center] shadow-xl" />
+            <div className="col-span-2 flex flex-col justify-center rounded bg-primary p-4 text-primary-foreground">
+              <Flame className="h-6 w-6" />
+              <p className="mt-2 font-display text-xl uppercase leading-tight">Cuit devant vous</p>
+            </div>
+          </div>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary"><Flame className="mr-1 inline h-4 w-4" />Le chef</p>
+            <h2 className="mt-2 font-display text-4xl uppercase leading-none sm:text-5xl md:text-6xl">Mr Badji, <span className="text-primary">aux commandes de la braise</span></h2>
+            <p className="mt-6 text-secondary-foreground/80">Chaque soir, c'est Mr Badji lui-même qui marine, badigeonne et retourne les poissons sur le grill. Pas de cuisine cachée : tout se prépare sous vos yeux, sur le vrai charbon, avec ses épices maison.</p>
+            <ul className="mt-6 space-y-2 text-sm font-medium uppercase tracking-wide">
+              <li className="flex items-center gap-2"><span className="h-2 w-2 shrink-0 rounded-full bg-primary" />Poisson frais préparé sur place</li>
+              <li className="flex items-center gap-2"><span className="h-2 w-2 shrink-0 rounded-full bg-primary" />Marinade et piment faits maison</li>
+              <li className="flex items-center gap-2"><span className="h-2 w-2 shrink-0 rounded-full bg-primary" />Cuisson minute au charbon de bois</li>
+            </ul>
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap"><WaButton msg="Bonjour Mr Badji ! Je souhaite commander un poisson braisé." /><CallButton dark /></div>
+          </div>
         </div>
       </section>
 
