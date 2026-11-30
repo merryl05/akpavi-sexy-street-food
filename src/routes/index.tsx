@@ -15,6 +15,10 @@ const PHONE = "+22890341998";
 const wa = (msg: string) => `https://wa.me/22890341998?text=${encodeURIComponent(msg)}`;
 const DEFAULT_MSG = "Bonjour Mr Badji ! Je souhaite passer une commande chez AKPAVI Sexy 🐟🔥";
 
+/** Compte TikTok de Mr Badji : c'est là que sortent les actualités du stand. */
+const TIKTOK_URL = "https://www.tiktok.com/@mr_badji";
+const TIKTOK_HANDLE = "@mr_badji";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -25,7 +29,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "restaurant" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Restaurant", name: "AKPAVI Sexy — Les recettes de Mr Badji", servesCuisine: ["Street food", "Poisson braisé"], telephone: "+228 90 34 19 98", address: { "@type": "PostalAddress", streetAddress: "Amadahomé CAP", addressLocality: "Lomé", addressCountry: "TG" } }) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Restaurant", name: "AKPAVI Sexy — Les recettes de Mr Badji", servesCuisine: ["Street food", "Poisson braisé"], telephone: "+228 90 34 19 98", address: { "@type": "PostalAddress", streetAddress: "Amadahomé CAP", addressLocality: "Lomé", addressCountry: "TG" }, sameAs: ["https://www.tiktok.com/@mr_badji"] }) }],
   }),
   component: Index,
 });
@@ -42,6 +46,14 @@ function CallButton({ dark = false }: { dark?: boolean }) {
     <a href={`tel:${PHONE}`} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded border-2 px-6 py-3 font-bold uppercase tracking-wide transition ${dark ? "border-secondary-foreground text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary" : "border-foreground text-foreground hover:bg-foreground hover:text-background"}`}>
       <Phone className="h-5 w-5" /> 90 34 19 98
     </a>
+  );
+}
+
+function TikTokIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.76-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+    </svg>
   );
 }
 
@@ -115,8 +127,13 @@ function Index() {
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a href="#" className="flex items-center gap-2"><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-12 w-12 object-contain" /><span className="font-display text-xl uppercase">Mr Badji</span></a>
-          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#menu" className="hover:text-primary">Menu</a><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#chef" className="hover:text-primary">Le chef</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
-          <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="rounded bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground">Commander</a>
+          <nav className="hidden gap-6 text-sm font-medium uppercase md:flex"><a href="#menu" className="hover:text-primary">Menu</a><a href="#specialites" className="hover:text-primary">Spécialités</a><a href="#chef" className="hover:text-primary">Le chef</a><a href="#actus" className="hover:text-primary">Actus</a><a href="#avis" className="hover:text-primary">Avis</a><a href="#adresses" className="hover:text-primary">Adresses</a><a href="#contact" className="hover:text-primary">Contact</a></nav>
+          <div className="flex items-center gap-3">
+            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Voir le compte TikTok de Mr Badji" className="hidden h-10 w-10 items-center justify-center rounded border-2 border-foreground transition hover:bg-foreground hover:text-background md:flex">
+              <TikTokIcon className="h-5 w-5" />
+            </a>
+            <a href={wa(DEFAULT_MSG)} target="_blank" rel="noopener noreferrer" className="rounded bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground">Commander</a>
+          </div>
         </div>
       </header>
 
@@ -220,6 +237,36 @@ function Index() {
         </div>
       </section>
 
+      <section id="actus" className="scroll-mt-16 bg-background py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="relative overflow-hidden rounded border-2 border-primary bg-secondary p-8 text-secondary-foreground md:p-14">
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
+            <div className="relative grid items-center gap-10 md:grid-cols-[1.2fr_auto] md:gap-14">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-widest text-primary"><Flame className="mr-1 inline h-4 w-4" />Les actualités</p>
+                <h2 className="mt-2 font-display text-4xl uppercase leading-none sm:text-5xl md:text-6xl">La braise en vidéo, <span className="text-primary">chez Mr Badji</span></h2>
+                <p className="mt-4 max-w-xl text-secondary-foreground/80">C'est sur TikTok que Mr Badji poste les nouveautés du menu, les poissons qui sortent du grill et les soirées au stand. Abonne-toi pour être au courant avant tout le monde.</p>
+                <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+                  <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-primary px-6 py-3 font-bold uppercase tracking-wide text-primary-foreground shadow-lg transition hover:brightness-110">
+                    <TikTokIcon className="h-5 w-5" /> Suivre {TIKTOK_HANDLE}
+                  </a>
+                  <CallButton dark />
+                </div>
+              </div>
+              <div className="w-full max-w-xs rounded border-2 border-primary/40 bg-card/5 p-6 text-center">
+                <TikTokIcon className="mx-auto h-10 w-10 text-primary" />
+                <p className="mt-3 font-display text-2xl uppercase leading-tight">{TIKTOK_HANDLE}</p>
+                <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-primary">AkPAVI_SEXI by mr_Badji</p>
+                <dl className="mt-5 space-y-2 text-sm">
+                  <div className="flex items-center justify-between gap-3 border-t border-primary/30 pt-2"><dt className="uppercase tracking-wide text-secondary-foreground/60">Abonnés</dt><dd className="font-bold">11,1K</dd></div>
+                  <div className="flex items-center justify-between gap-3 border-t border-primary/30 pt-2"><dt className="uppercase tracking-wide text-secondary-foreground/60">J'aime</dt><dd className="font-bold">44K</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="avis" className="scroll-mt-16 overflow-hidden border-y bg-accent/40 py-20">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
@@ -273,7 +320,7 @@ function Index() {
 
       <footer id="contact" className="border-t-8 border-primary bg-background pb-20 md:pb-0">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
-          <div><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-28 w-28 object-contain" /><p className="mt-2 text-sm text-muted-foreground">Les recettes de Mr Badji — #Restaurant #StreetFood à Lomé.</p></div>
+          <div><img src={logo.url} alt="Logo AKPAVI Sexy" className="h-28 w-28 object-contain" /><p className="mt-2 text-sm text-muted-foreground">Les recettes de Mr Badji — #Restaurant #StreetFood à Lomé.</p><a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded border-2 border-foreground px-4 py-2 text-sm font-bold uppercase transition hover:bg-foreground hover:text-background"><TikTokIcon className="h-4 w-4" />TikTok {TIKTOK_HANDLE}</a></div>
           <div><h4 className="font-display text-xl uppercase">Nos spécialités</h4><ul className="mt-3 space-y-1 text-sm text-muted-foreground"><li>AKPAVI_sexy la braise à l'ivoirienne</li><li>100% braise au charbon de bois</li><li>Spago_national</li></ul></div>
           <div><h4 className="font-display text-xl uppercase">Commandes & contact</h4><p className="mt-3 text-2xl font-bold text-primary">+228 90 34 19 98</p><p className="text-sm text-muted-foreground">Appel & WhatsApp</p><div className="mt-4 flex flex-wrap gap-3"><WaButton label="WhatsApp" /><CallButton /></div></div>
         </div>
