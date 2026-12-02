@@ -271,7 +271,6 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4 text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary"><MessageCircle className="mr-1 inline h-4 w-4" />La parole est à vous</p>
           <h2 className="mt-2 font-display text-4xl uppercase md:text-5xl">Ils ont goûté à la braise</h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">Profils de démonstration : remplacez-les par vos vrais retours clients quand vous le souhaitez.</p>
         </div>
         <div className="mt-12 space-y-5 md:space-y-6">
           <MarqueeRow items={reviewRowA} />
